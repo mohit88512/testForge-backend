@@ -7,6 +7,8 @@ import generateRoutes from "./route/generateRoutes.js";
 import userRoutes from "./route/userRoutes.js";
 
 import "./config/database.js";
+import submitRoutes from "./route/submitRoutes.js";
+import testRoutes from "./route/testRoutes.js";
 
 
 const app = express();
@@ -19,7 +21,7 @@ app.get("/test", (req, res) => {
 }
 );
 
-app.use("/api",generateRoutes);
+app.use("/api",generateRoutes,submitRoutes,testRoutes);
 app.use("/api/user",userRoutes);
 
 const PORT = process.env.PORT || 5010;
